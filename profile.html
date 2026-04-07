@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بروفايلي - Solve It</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-blue: #1e3a8a;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        /* تعديل الهيدر ليصبح مرناً */
+        .profile-header {
+            background: var(--primary-grad);
+            min-height: 250px;
+            /* مساحة كافية للعناصر */
+            padding: 40px 20px;
+            display: flex;
+            align-items: flex-start;
+            /* يبدأ من الأعلى عشان الزر ما يختفي */
+            justify-content: center;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .header-content h1 {
+            font-size: clamp(24px, 5vw, 32px);
+            margin-bottom: 15px;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -70px auto 40px;
+            /* سحب الكرت فوق الهيدر */
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* كرت معلومات الطالب - جعله مرناً */
+        .user-card {
+            background: white;
+            border-radius: 35px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            /* ينزل تحت بعضه في الشاشات الصغيرة */
+            gap: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: #f1f5f9;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex: 1;
+            min-width: 200px;
+            /* عشان ما ينفعص النص */
+            text-align: right;
+        }
+
+        .user-info h2 {
+            margin: 0;
+            color: var(--solve-blue);
+            font-size: 26px;
+        }
+
+        .user-info p {
+            margin: 5px 0 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* باقي التنسيقات (Stats Grid & Table) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-item i {
+            font-size: 35px;
+            color: #6366f1;
+            margin-bottom: 12px;
+        }
+
+        .stat-item h3 {
+            margin: 0;
+            font-size: 30px;
+            color: var(--solve-blue);
+        }
+
+        .results-section {
+            background: white;
+            margin-top: 30px;
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            /* مهم جداً للموبايل */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th {
+            text-align: right;
+            color: #94a3b8;
+            padding: 15px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f8fafc;
+            color: #334155;
+        }
+
+        @media (max-width: 600px) {
+            .profile-header {
+                min-height: 280px;
+                padding-top: 30px;
+            }
+
+            .user-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+
+            .container {
+                margin-top: -100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-header">
+        <div class="header-content">
+            <h1>ملفي الشخصي 🚀</h1>
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="user-card">
+            <div class="avatar">👨‍🎓</div>
+            <div class="user-info">
+                <h2 id="profile-name">تحميل...</h2>
+                <p id="profile-email">---</p>
+                <div style="margin-top:15px;">
+                    <span id="profile-role"
+                        style="background:#e0e7ff; color:#4338ca; padding:6px 16px; border-radius:15px; font-size:14px; font-weight:bold; border: 1px solid #c7d2fe;">طالب</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-file-alt"></i>
+                <h3 id="exams-count">0</h3>
+                <p>امتحانات قدمتها</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="avg-score">--</h3>
+                <p>معدلك العام</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-award"></i>
+                <h3>ممتاز</h3>
+                <p>المستوى الحالي</p>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h3><i class="fas fa-history" style="color: #6366f1; margin-left: 10px;"></i> آخر النتائج</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الامتحان</th>
+                        <th>التاريخ</th>
+                        <th>العلامة</th>
+                    </tr>
+                </thead>
+                <tbody id="results-table">
+                    <tr>
+                        <td colspan="3" style="text-align:center; color:#94a3b8; padding:40px;">
+                            لا يوجد امتحانات مسجلة بعد. ابدأ أول امتحان لك! ✍️
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        // كود الفايربيس (نفسه اللي عندك شغال تمام)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAr2lfwiMQHsRC5RHjo2sGZDS_LNTlskCw",
+            authDomain: "solve-it-academy.firebaseapp.com",
+            projectId: "solve-it-academy",
+            storageBucket: "solve-it-academy.firebasestorage.app",
+            messagingSenderId: "513608625615",
+            appId: "1:513608625615:web:9c72323553b0818fd2b6ba"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const userName = user.email.split('@')[0];
+                document.getElementById('profile-name').innerText = userName;
+                document.getElementById('profile-email').innerText = user.email;
+
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    document.getElementById('profile-role').innerText = userDoc.data().role;
+                }
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+    </script>
+</body>
+
+</html>

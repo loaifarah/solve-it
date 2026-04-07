@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>المرحلة الثانوية - Solve It</title>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-purple: #6366f1;
+            /* لون المرحلة الثانوية */
+            --text-main: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: 0.3s ease;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f0f4f8;
+
+            /* الخلفية المبعثرة القوية - مناسبة جداً لجو الثانوي (فيزياء ورياضيات) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%236366f1' stroke-width='2.2' stroke-opacity='0.6'%3E%3Ccircle cx='100' cy='100' r='20' /%3E%3Ccircle cx='140' cy='100' r='10' /%3E%3Cline x1='120' y1='100' x2='130' y2='100' /%3E%3Cpath d='M500 50 L530 30 L560 50 L560 80 L530 100 L500 80 Z' /%3E%3Ctext x='515' y='70' fill='%236366f1' fill-opacity='0.8' font-size='14' font-weight='bold' stroke='none'%3EC6H12%3C/text%3E%3Cpath d='M50 400 L90 400' stroke-width='4' /%3E%3Ctext x='65' y='385' fill='%236366f1' fill-opacity='0.8' font-size='18' font-weight='bold' stroke='none'%3Ea%3C/text%3E%3Ctext x='65' y='430' fill='%236366f1' fill-opacity='0.8' font-size='18' font-weight='bold' stroke='none'%3Eb%3C/text%3E%3Cpath d='M300 300 L320 300 L330 270 L370 270' stroke-width='2.5' /%3E%3Ctext x='340' y='260' fill='%236366f1' fill-opacity='0.8' font-size='24' stroke='none'%3E%E2%88%9A%3C/text%3E%3Ctext x='700' y='150' fill='%23ef4444' fill-opacity='0.7' font-size='90' font-weight='900' stroke='none'%3E%D8%A3%3C/text%3E%3Ctext x='50' y='700' fill='%2310b981' fill-opacity='0.7' font-size='80' font-weight='900' stroke='none'%3E%D9%A5%3C/text%3E%3Ctext x='400' y='750' fill='%23facc15' fill-opacity='0.9' font-size='120' font-weight='bold' stroke='none'%3E+%3C/text%3E%3Ctext x='700' y='700' fill='%236366f1' fill-opacity='0.7' font-size='70' stroke='none'%3E%CF%80%3C/text%3E%3Cpath d='M600 400 L650 400 L625 450 Z' stroke-width='3' /%3E%3Ccircle cx='410' cy='510' r='45' stroke-dasharray='12,6' stroke-width='3' /%3E%3Cline x1='610' y1='610' x2='710' y2='710' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-size: 600px 600px;
+        }
+
+        header {
+            height: 85px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand {
+            text-decoration: none;
+            line-height: 1;
+            direction: ltr;
+        }
+
+        .brand .name {
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 2px;
+        }
+
+        .brand .sub-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-right: 10px solid var(--solve-purple);
+        }
+
+        .hero-section h1 {
+            font-size: 32px;
+            color: var(--text-main);
+        }
+
+        .hero-section h1 span {
+            color: var(--solve-purple);
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .grade-card {
+            background: white;
+            border-radius: 40px;
+            padding: 45px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .grade-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--primary-grad);
+        }
+
+        .grade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .grade-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-grad);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .locked {
+            opacity: 0.7;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* تضبيط التلفون (Responsive) */
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .brand .name {
+                font-size: 26px;
+            }
+
+            .hero-section {
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+
+            .hero-section h1 {
+                font-size: 24px;
+            }
+
+            .grades-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-card {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand" style="text-decoration:none">
+            <div class="name">
+                <span style="color:#91C154;">S</span><span style="color:#fff;">o</span><span
+                    style="color:#FFC229;">l</span><span style="color:#E8613C;">v</span><span
+                    style="color:#fff;">e</span><span style="margin-right:8px;"></span><span
+                    style="color:#fff;">i</span><span style="color:#E8613C;">t</span>
+            </div>
+            <div class="sub-text">LEARNING CENTER</div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item">الرئيسية 🏠</a></li>
+                <li><a href="index.html" class="nav-item">رجوع ⬅️</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="hero-section">
+            <h1>المرحلة <span>الثانوية</span> 🎓</h1>
+            <p style="margin-top:10px;">طريقك نحو التفوق الجامعي يبدأ من هنا.</p>
+        </div>
+
+        <div class="grades-grid">
+            <div class="grade-card locked">
+                <div class="grade-icon">🔟</div>
+                <h2>الصف العاشر</h2>
+                <p>قريباً.. بداية مرحلة التخصص وتحديد المسار.</p>
+            </div>
+
+            <div class="grade-card locked">
+                <div class="grade-icon">🖋️</div>
+                <h2>الحادي عشر</h2>
+                <p>قريباً.. نجهز لكم شروحات احترافية ومكثفة.</p>
+            </div>
+
+            <div class="grade-card locked">
+                <div class="grade-icon">🏆</div>
+                <h2 style="color: #6366f1;">الثاني عشر</h2>
+                <p>قريباً.. نرافقكم في أهم سنة تعليمية للوصول للقمة.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة لـ Solve It Learning Center ✨
+    </footer>
+
+</body>
+
+</html>

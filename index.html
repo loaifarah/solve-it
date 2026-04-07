@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solve It Academy - الرئيسية</title>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-blue: #1e3a8a;
+            --solve-yellow: #facc15;
+            --text-main: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: 0.3s ease;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f0f4f8;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%236366f1' stroke-width='2.2' stroke-opacity='0.6'%3E%3Ccircle cx='100' cy='100' r='20' /%3E%3Ccircle cx='140' cy='100' r='10' /%3E%3Cline x1='120' y1='100' x2='130' y2='100' /%3E%3Cpath d='M500 50 L530 30 L560 50 L560 80 L530 100 L500 80 Z' /%3E%3Ctext x='515' y='70' fill='%236366f1' fill-opacity='0.8' font-size='14' font-weight='bold' stroke='none'%3EC6H12%3C/text%3E%3Cpath d='M50 400 L90 400' stroke-width='4' /%3E%3Ctext x='65' y='385' fill='%236366f1' fill-opacity='0.8' font-size='18' font-weight='bold' stroke='none'%3Ea%3C/text%3E%3Ctext x='65' y='430' fill='%236366f1' fill-opacity='0.8' font-size='18' font-weight='bold' stroke='none'%3Eb%3C/text%3E%3Cpath d='M300 300 L320 300 L330 270 L370 270' stroke-width='2.5' /%3E%3Ctext x='340' y='260' fill='%236366f1' fill-opacity='0.8' font-size='24' stroke='none'%3E%E2%88%9A%3C/text%3E%3Ctext x='700' y='150' fill='%23ef4444' fill-opacity='0.7' font-size='90' font-weight='900' stroke='none'%3E%D8%A3%3C/text%3E%3Ctext x='50' y='700' fill='%2310b981' fill-opacity='0.7' font-size='80' font-weight='900' stroke='none'%3E%D9%A5%3C/text%3E%3Ctext x='400' y='750' fill='%23facc15' fill-opacity='0.9' font-size='120' font-weight='bold' stroke='none'%3E+%3C/text%3E%3Ctext x='700' y='700' fill='%236366f1' fill-opacity='0.7' font-size='70' stroke='none'%3E%CF%80%3C/text%3E%3Cpath d='M600 400 L650 400 L625 450 Z' stroke-width='3' /%3E%3Ccircle cx='410' cy='510' r='45' stroke-dasharray='12,6' stroke-width='3' /%3E%3Cline x1='610' y1='610' x2='710' y2='710' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-size: 600px 600px;
+        }
+
+        header {
+            height: 85px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand {
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .brand .name {
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 2px;
+        }
+
+        .brand .sub-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid white;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* تنسيق زر الخروج في الناف بار */
+        .logout-nav-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .logout-nav-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-right: 10px solid #6366f1;
+        }
+
+        .hero-section h1 {
+            font-size: 32px;
+            color: var(--text-main);
+        }
+
+        .hero-section h1 span {
+            color: #6366f1;
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .grade-card {
+            background: white;
+            border-radius: 40px;
+            padding: 45px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .grade-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--primary-grad);
+        }
+
+        .grade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .grade-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-grad);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 25px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 25px;
+            text-align: center;
+            color: #475569;
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-section {
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+
+            .hero-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="name" style="display: inline-flex; direction: ltr;">
+                <span style="color:#91C154;">S</span>
+                <span style="color: #ffffff;">o</span> <span style="color: #FFC229;">l</span>
+                <span style="color: #E8613C;">v</span>
+                <span style="color: #ffffff;">e</span>
+                <span style="margin-right:8px;"></span>
+                <span style="color: #ffffff;">i</span>
+                <span style="color: #E8613C;">t</span>
+            </div>
+            <div class="sub-text">LEARNING CENTER</div>
+        </a>
+
+        <nav>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="index.html" class="nav-item active">الرئيسية 🏠</a></li>
+                <li><a href="about.html" class="nav-item">من نحن؟ ✨</a></li>
+                <li id="auth-section">
+                    <a href="login.html" class="nav-item">دخول 👤</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="hero-section">
+            <h1 id="welcome-text">أهلاً بك في <span>Solve It</span> 🚀</h1>
+            <p style="margin-top:10px;">اختر المرحلة التعليمية لتبدأ رحلة النجاح.</p>
+        </div>
+
+        <div class="grades-grid">
+            <a href="elementary.html" class="grade-card">
+                <div class="grade-icon">🎒</div>
+                <h2>المرحلة الابتدائية</h2>
+                <p>من الصف الأول حتى الصف السادس (تأسيس وبناء).</p>
+            </a>
+
+            <a href="middle.html" class="grade-card">
+                <div class="grade-icon">📚</div>
+                <h2>المرحلة الإعدادية</h2>
+                <p>من الصف السابع حتى الصف التاسع (تعمق وتطوير).</p>
+            </a>
+
+            <a href="highschool.html" class="grade-card">
+                <div class="grade-icon">🎓</div>
+                <h2>المرحلة الثانوية</h2>
+                <p>من الصف العاشر حتى التوجيهي (طريق التفوق).</p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة لـ Solve It Learning Center ✨
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAr2lfwiMQHsRC5RHjo2sGZDS_LNTlskCw",
+            authDomain: "solve-it-academy.firebaseapp.com",
+            projectId: "solve-it-academy",
+            storageBucket: "solve-it-academy.firebasestorage.app",
+            messagingSenderId: "513608625615",
+            appId: "1:513608625615:web:9c72323553b0818fd2b6ba"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // مراقبة حالة المستخدم
+        onAuthStateChanged(auth, (user) => {
+            const authSection = document.getElementById('auth-section');
+            const welcomeHeader = document.getElementById('welcome-text');
+
+            if (user) {
+                // 1. تحديث الناف بار (اسم الطالب + زر بروفايل + خروج)
+                const userName = user.email.split('@')[0];
+                authSection.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <a href="profile.html" class="nav-item" style="background: rgba(255,255,255,0.2); border: 1px solid white;">
+                            بروفايلي (${userName}) 👤
+                        </a>
+                        <button id="logoutBtn" class="logout-nav-btn">خروج</button>
+                    </div>
+                `;
+
+                // 2. تخصيص رسالة الترحيب في الهيرو سيكشن
+                welcomeHeader.innerHTML = `مرحباً بك يا <span>${userName}</span> في Solve It 🚀`;
+
+                // 3. تفعيل زر الخروج
+                document.getElementById('logoutBtn').onclick = async () => {
+                    await signOut(auth);
+                    window.location.reload();
+                };
+            } else {
+                // إذا لم يكن مسجلاً، العودة للوضع الافتراضي
+                authSection.innerHTML = `<a href="login.html" class="nav-item">دخول 👤</a>`;
+                welcomeHeader.innerHTML = `أهلاً بك في <span>Solve It</span> 🚀`;
+            }
+        });
+    </script>
+</body>
+
+</html>

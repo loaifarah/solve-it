@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solve It Academy - مختبر اللغة العربية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-blue: #1e4391;
+            --solve-yellow: #facc15;
+            --sidebar-bg: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --letter-box: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            height: 65px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        .brand .name {
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            gap: 2px;
+            direction: ltr;
+        }
+
+        .brand .sub-text {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        aside {
+            width: 250px;
+            background: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 10px;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn.active {
+            background: var(--primary-grad);
+            border-right: 5px solid var(--solve-yellow);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        #exam-header {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            margin: 0 15px;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        #progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-grad);
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        #stage-container {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 10px solid var(--solve-blue);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .word-display {
+            font-size: 50px;
+            font-weight: 900;
+            color: var(--solve-blue);
+            letter-spacing: 5px;
+            min-height: 70px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .letter-btn {
+            background: var(--letter-box);
+            border: 2px solid #e2e8f0;
+            color: var(--solve-blue);
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .letter-btn.selected {
+            background: var(--solve-blue);
+            color: white;
+            border-color: var(--solve-blue);
+        }
+
+        .action-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #059669;
+            width: fit-content;
+            margin: 10px auto;
+        }
+
+        /* تنسيق شاشة النتيجة - مثل الرياضيات */
+        #result-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.98);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            color: white;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            color: #1e293b;
+            padding: 30px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 8px solid var(--solve-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            margin: 0 auto 20px;
+            background: #f8fafc;
+            color: var(--solve-blue);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            padding: 15px;
+            border-radius: 20px;
+            background: #f1f5f9;
+        }
+
+        .stat-box.correct {
+            border-bottom: 5px solid var(--success);
+        }
+
+        .stat-box.wrong {
+            border-bottom: 5px solid var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .wrapper {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                padding: 10px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+
+            #stage-container {
+                border-radius: 0;
+                padding: 20px 15px;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand" style="text-decoration:none;">
+            <div class="name">
+                <span style="color:#91C154;">S</span><span style="color: #ffffff;">o</span><span
+                    style="color: #FFC229;">l</span><span style="color: #E8613C;">v</span><span
+                    style="color: #ffffff;">e</span><span style="margin-right:5px;"></span><span
+                    style="color: #ffffff;">i</span><span style="color: #E8613C;">t</span>
+            </div>
+            <div class="sub-text">LEARNING CENTER</div>
+        </a>
+    </header>
+
+    <div class="wrapper">
+        <aside id="sidebar">
+            <button id="nav-missing" class="nav-btn active" onclick="changeGame('missing')">🔍 الحرف الناقص</button>
+            <button id="nav-images" class="nav-btn" onclick="changeGame('images')">🖼️ أسماء الصور</button>
+        </aside>
+
+        <main>
+            <div id="exam-header">
+                <span style="font-weight: 900; color: var(--solve-blue);">سؤال <span id="current-q">1</span>/10</span>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill"></div>
+                </div>
+                <button onclick="exitExam()"
+                    style="background:var(--danger); color:white; border:none; padding:5px 10px; border-radius:8px;">إلغاء</button>
+            </div>
+
+            <div id="normal-nav"
+                style="width:100%; display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+                <a href="subjects1.html" style="text-decoration:none; color:var(--solve-blue); font-weight:bold;"><i
+                        class="fas fa-chevron-right"></i> رجوع</a>
+                <div style="display:flex; gap:8px;">
+                    <button class="tool-btn"
+                        style="background:#6366f1; color:white; border:none; padding:8px 15px; border-radius:10px; font-weight:bold;"
+                        onclick="setGameMode('practice')">تمرين 📖</button>
+                    <button class="tool-btn"
+                        style="background:var(--solve-yellow); color:black; border:none; padding:8px 15px; border-radius:10px; font-weight:bold;"
+                        onclick="setGameMode('exam')">امتحان 🏆</button>
+                </div>
+            </div>
+
+            <div id="stage-container">
+                <div id="task-desc" style="color: #64748b; font-size: 18px; font-weight: bold;">اختر الإجابة الصحيحة
+                </div>
+                <div class="word-display" id="word-area"></div>
+                <div id="image-hint" style="display:none;"><span id="hint-icon" style="font-size: 80px;"></span></div>
+                <div id="msg-feedback" style="height:30px; font-weight:bold; margin: 10px 0;"></div>
+                <div class="options-container" id="letters-grid"></div>
+                <button class="action-btn" onclick="checkAnswer()">تأكيد الإجابة ✅</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="result-screen">
+        <div class="result-card">
+            <h2 id="result-title" style="margin-top:0; color:var(--solve-blue)">انتهى الاختبار!</h2>
+            <div class="score-circle" id="final-percent">0%</div>
+
+            <div class="stats-grid">
+                <div class="stat-box correct">
+                    <div style="font-size: 24px; font-weight: bold; color: var(--success)" id="correct-count">0</div>
+                    <div style="font-size: 12px; color: #64748b">إجابة صحيحة</div>
+                </div>
+                <div class="stat-box wrong">
+                    <div style="font-size: 24px; font-weight: bold; color: var(--danger)" id="wrong-count">0</div>
+                    <div style="font-size: 12px; color: #64748b">إجابة خاطئة</div>
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="exitExam()" style="width:100%; margin:0;">العودة للمختبر 🏠</button>
+        </div>
+    </div>
+
+    <audio id="sound-correct" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <audio id="sound-wrong" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
+    <audio id="sound-next" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="sound-win" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <script>
+        const database = {
+            missing: [
+                { q: "بَـ...ـة", a: "طّ", options: ["طّ", "تّ", "دّ", "ضّ"] }, // بَطَّة
+                { q: "تُـ...ـاحَة", a: "فّ", options: ["فّ", "قّ", "كّ", "بّ"] }, // تُفَّاحَة
+                { q: "أَرْنـ...ـب", a: "نَ", options: ["نَ", "مَ", "لَ", "رَ"] }, // أَرْنَب
+                { q: "قَـ...ـم", a: "لَ", options: ["لَ", "كُ", "عِ", "حَ"] }, // قَلَم
+                { q: "شَـ...ـس", a: "مْ", options: ["مْ", "نْ", "بُ", "تِ"] }, // شَمْس
+                { q: "كِـ...ـاب", a: "تَ", options: ["تَ", "طَ", "بُ", "ثَ"] }, // كِتَاب
+                { q: "مَـ...ـرَسَة", a: "دْ", options: ["دْ", "ذْ", "رَ", "زِ"] }, // مَدْرَسَة
+                { q: "زَهْـ...ـة", a: "رَ", options: ["رَ", "دَ", "تُ", "أَ"] }, // زَهْرَة
+                { q: "حَـ...ـيبَة", a: "قِ", options: ["قِ", "فُ", "كِ", "غَ"] }, // حَقِيبَة
+                { q: "جَـ...ـل", a: "مَ", options: ["مَ", "نُ", "لِ", "بَ"] }  // جَمَل
+            ],
+            images: [
+                { icon: "🦁", a: "أَسَدٌ", options: ["أَسَدٌ", "نِمْرٌ", "قِطٌّ", "فِيلٌ"] },
+                { icon: "🍎", a: "تُفَّاحَةٌ", options: ["تُفَّاحَةٌ", "مَوْزَةٌ", "خَوْخٌ", "عِنَبٌ"] },
+                { icon: "🏠", a: "بَيْتٌ", options: ["بَيْتٌ", "مَدْرَسَةٌ", "حَدِيقَةٌ", "بُرْجٌ"] },
+                { icon: "⭐", a: "نَجْمَةٌ", options: ["نَجْمَةٌ", "قَمَرٌ", "شَمْسٌ", "كَوْكَبٌ"] },
+                { icon: "🍌", a: "مَوْزٌ", options: ["مَوْزٌ", "مَانْجُو", "أَنَانَاسٌ", "كِيوِي"] },
+                { icon: "🚗", a: "سَيَّارَةٌ", options: ["سَيَّارَةٌ", "طَائِرَةٌ", "دَرَّاجَةٌ", "سَفِينَةٌ"] },
+                { icon: "🌙", a: "قَمَرٌ", options: ["قَمَرٌ", "شَمْسٌ", "نَجْمَةٌ", "سَحَابٌ"] },
+                { icon: "🌳", a: "شَجَرَةٌ", options: ["شَجَرَةٌ", "وَرْدَةٌ", "عُشْبٌ", "غَابَةٌ"] },
+                { icon: "🐟", a: "سَمَكَةٌ", options: ["سَمَكَةٌ", "حُوتٌ", "قِرْشٌ", "دُلْفِينٌ"] },
+                { icon: "🎁", a: "هَدِيَّةٌ", options: ["هَدِيَّةٌ", "عُلْبَةٌ", "كِيسٌ", "لُعْبَةٌ"] }
+            ]
+        };
+
+        let activeGame = 'missing', activeMode = 'practice';
+        let currentQuestion, selectedLetter = null;
+        let examIndex = 1, examScore = 0;
+
+        function playSound(id) {
+            const s = document.getElementById(id);
+            if (s) { s.currentTime = 0; s.play().catch(() => { }); }
+        }
+
+        function changeGame(game) {
+            if (activeMode === 'exam') return;
+            activeGame = game;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('nav-' + game).classList.add('active');
+            refreshQuestion();
+        }
+
+        function setGameMode(mode) {
+            if (mode === 'exam') {
+                if (!confirm("بدء الامتحان؟ (10 أسئلة)")) return;
+                activeMode = 'exam';
+                document.getElementById('exam-header').style.display = 'flex';
+                document.getElementById('sidebar').style.display = 'none';
+                document.getElementById('normal-nav').style.display = 'none';
+                examIndex = 1; examScore = 0;
+            } else {
+                activeMode = 'practice';
+                document.getElementById('exam-header').style.display = 'none';
+                document.getElementById('sidebar').style.display = 'flex';
+                document.getElementById('normal-nav').style.display = 'flex';
+                document.getElementById('result-screen').style.display = 'none';
+            }
+            refreshQuestion();
+            updateExamUI();
+        }
+
+        function refreshQuestion() {
+            selectedLetter = null;
+            document.getElementById('msg-feedback').innerText = "";
+            const grid = document.getElementById('letters-grid');
+            const wordArea = document.getElementById('word-area');
+            const imgHint = document.getElementById('image-hint');
+            grid.innerHTML = "";
+
+            let pool = database[activeGame];
+            currentQuestion = pool[Math.floor(Math.random() * pool.length)];
+
+            if (activeGame === 'missing') {
+                wordArea.style.display = "block"; imgHint.style.display = "none";
+                wordArea.innerText = currentQuestion.q;
+            } else {
+                wordArea.style.display = "none"; imgHint.style.display = "block";
+                document.getElementById('hint-icon').innerText = currentQuestion.icon;
+            }
+
+            currentQuestion.options.sort(() => Math.random() - 0.5).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'letter-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedLetter = opt;
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function checkAnswer() {
+            if (!selectedLetter) return;
+            const isCorrect = (selectedLetter === currentQuestion.a);
+
+            if (activeMode === 'exam') {
+                if (isCorrect) examScore++;
+                playSound('sound-next');
+
+                setTimeout(() => {
+                    if (examIndex < 10) {
+                        examIndex++;
+                        updateExamUI();
+                        refreshQuestion();
+                    } else {
+                        showFinalResult();
+                    }
+                }, 400);
+            } else {
+                const msg = document.getElementById('msg-feedback');
+                if (isCorrect) {
+                    playSound('sound-correct');
+                    msg.innerText = "رائع! ✨"; msg.style.color = "var(--success)";
+                    setTimeout(refreshQuestion, 1200);
+                } else {
+                    playSound('sound-wrong');
+                    msg.innerText = "حاول مجدداً 🧐"; msg.style.color = "var(--danger)";
+                }
+            }
+        }
+
+        function updateExamUI() {
+            document.getElementById('current-q').innerText = examIndex;
+            document.getElementById('progress-fill').style.width = (examIndex * 10) + "%";
+        }
+
+        function showFinalResult() {
+            playSound('sound-win');
+            const percent = (examScore / 10) * 100;
+            document.getElementById('final-percent').innerText = percent + "%";
+            document.getElementById('correct-count').innerText = examScore;
+            document.getElementById('wrong-count').innerText = 10 - examScore;
+
+            const title = document.getElementById('result-title');
+            if (percent >= 80) title.innerText = "بطل خارق! ✨";
+            else if (percent >= 50) title.innerText = "أداء جيد! 👍";
+            else title.innerText = "حاول مجدداً! 💪";
+
+            document.getElementById('result-screen').style.display = 'flex';
+        }
+
+        function exitExam() { setGameMode('practice'); }
+
+        refreshQuestion();
+    </script>
+</body>
+
+</html>

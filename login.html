@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تسجيل الدخول - Solve It</title>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-blue: #1e3a8a;
+            --text-main: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: 0.3s ease;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f0f4f8;
+            /* الخلفية المبعثرة */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%236366f1' stroke-width='1.2' stroke-opacity='0.2'%3E%3Ccircle cx='100' cy='100' r='20' /%3E%3Cpath d='M500 50 L530 30 L560 50 Z' /%3E%3Ctext x='50' y='700' fill='%2310b981' font-size='80'%3E%D9%A5%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* الناف بار المشترك */
+        header {
+            height: 85px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand {
+            text-decoration: none;
+            line-height: 1;
+            direction: ltr;
+        }
+
+        .brand .name {
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 2px;
+        }
+
+        .brand .sub-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* حاوية الفورم */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border-top: 10px solid #6366f1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card h2 {
+            color: var(--solve-blue);
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #64748b;
+            margin-right: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background: #f8fafc;
+        }
+
+        .input-group input:focus {
+            border-color: #6366f1;
+            outline: none;
+            background: #fff;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-grad);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .footer-links a {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .brand .name {
+                font-size: 26px;
+            }
+
+            .login-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="name">
+                <span style="color:#91C154;">S</span><span style="color:#fff;">o</span><span
+                    style="color:#FFC229;">l</span><span style="color:#E8613C;">v</span><span
+                    style="color:#fff;">e</span><span style="margin-right:8px;"></span><span
+                    style="color:#fff;">i</span><span style="color:#E8613C;">t</span>
+            </div>
+            <div class="sub-text">LEARNING CENTER</div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item">الرئيسية 🏠</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="login-card">
+            <div style="font-size: 50px; margin-bottom: 15px;">👋</div>
+            <h2>مرحباً بك مجدداً</h2>
+            <p style="color: #94a3b8; margin-bottom: 30px;">سجل دخولك لمتابعة دروسك</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل إيميلك هنا" required>
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" placeholder="********" required>
+                </div>
+                <button type="submit" class="login-btn">تسجيل الدخول ✨</button>
+            </form>
+
+            <div class="footer-links">
+                ليس لديك حساب؟ <a href="#">تواصل مع المعلم 📩</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // 1. استيراد المكتبات (أضفنا Firestore هنا)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // 2. إعداداتك الخاصة
+        const firebaseConfig = {
+            apiKey: "AIzaSyAr2lfwiMQHsRC5RHjo2sGZDS_LNTlskCw",
+            authDomain: "solve-it-academy.firebaseapp.com",
+            projectId: "solve-it-academy",
+            storageBucket: "solve-it-academy.firebasestorage.app",
+            messagingSenderId: "513608625615",
+            appId: "1:513608625615:web:9c72323553b0818fd2b6ba",
+            measurementId: "G-MQP4G0R4KX"
+        };
+
+        // 3. تشغيل الخدمات
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // 4. ربط الفورم بالكود
+        const loginForm = document.getElementById('login-form');
+
+        loginForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = e.target.querySelector('button');
+
+            loginBtn.innerText = "جاري التحقق... ⏳";
+            loginBtn.disabled = true;
+
+            try {
+                // أ. تسجيل الدخول في Firebase Auth
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // ب. جلب بيانات المستخدم من Firestore لمعرفة رتبته
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+
+                    // ج. التوجيه بناءً على الرتبة (Role)
+                    if (userData.role === "admin" || userData.role === "teacher" || userData.role === "institute") {
+                        window.location.href = "admin.html";
+                    } else {
+                        // إذا كان طالب يروح للرئيسية (ومن هناك يفتح بروفايله)
+                        window.location.href = "index.html";
+                    }
+                } else {
+                    // حالة احتياطية: إذا كان إيميلك الشخصي لؤي ومش متخزن بجدول الـ users لسا
+                    if (email === "loaifa87@gmail.com") {
+                        window.location.href = "admin.html";
+                    } else {
+                        window.location.href = "index.html";
+                    }
+                }
+
+            } catch (error) {
+                console.error("Login error:", error);
+                alert("حدث خطأ: التأكد من الإيميل وكلمة المرور.");
+                loginBtn.innerText = "تسجيل الدخول ✨";
+                loginBtn.disabled = false;
+            }
+        };
+    </script>
+
+</body>
+
+</html>

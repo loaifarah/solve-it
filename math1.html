@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solve It Academy - المختبر الذكي</title>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --solve-blue: #1e4391;
+            --solve-yellow: #facc15;
+            --sidebar-bg: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        /* تحسين للهواتف: منع تحديد النصوص ومنع الزوم عند النقر السريع */
+        * {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 60px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            text-decoration: none;
+            line-height: 1.2;
+        }
+
+        .brand .name {
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            gap: 2px;
+            direction: ltr;
+        }
+
+        .brand .sub-text {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: left;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        aside {
+            width: 240px;
+            background: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            gap: 10px;
+        }
+
+        .game-nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .game-nav-btn.active {
+            background: var(--primary-grad);
+            border-right: 4px solid var(--solve-yellow);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            overflow-y: auto;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        #exam-header {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-container {
+            flex: 1;
+            margin: 0 15px;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-grad);
+            transition: 0.4s;
+        }
+
+        #game-stage {
+            background: white;
+            width: 98%;
+            max-width: 900px;
+            border-radius: 20px;
+            padding: 15px 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 8px solid var(--solve-blue);
+            box-sizing: border-box;
+            min-height: 70vh;
+            /* تقليلها قليلاً لضمان عدم الحاجة للسكرول في الهواتف */
+        }
+
+        #result-screen {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            text-align: center;
+            border: 4px solid var(--solve-yellow);
+        }
+
+        .compare-view {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .box-card {
+            border: 2px solid var(--solve-blue);
+            border-radius: 12px;
+            padding: 10px;
+            width: 32%;
+            max-width: 140px;
+            background: #f8fafc;
+        }
+
+        .box-num {
+            font-size: clamp(28px, 6vw, 40px);
+            font-weight: 900;
+            color: var(--solve-blue);
+        }
+
+        .box-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            min-height: 35px;
+            margin-top: 5px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--danger);
+            border-radius: 50%;
+        }
+
+        .sign-slot {
+            width: clamp(50px, 12vw, 65px);
+            height: clamp(50px, 12vw, 65px);
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--solve-blue);
+            flex-shrink: 0;
+        }
+
+        .equation-bar {
+            direction: ltr;
+            font-size: clamp(24px, 7vw, 45px);
+            font-weight: 900;
+            color: var(--solve-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .ans-input {
+            width: clamp(70px, 15vw, 85px);
+            height: 55px;
+            font-size: 26px;
+            text-align: center;
+            border: 3px solid var(--solve-blue);
+            border-radius: 12px;
+            outline: none;
+            -webkit-appearance: none;
+            /* إزالة ستايل المتصفح في الآيفون */
+        }
+
+        .arena {
+            width: 100%;
+            min-height: 120px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px;
+            justify-content: center;
+            align-content: flex-start;
+            box-sizing: border-box;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .circle.slashed {
+            opacity: 0.3;
+        }
+
+        .circle.slashed::after {
+            content: "✕";
+            color: black;
+            position: absolute;
+            font-size: 20px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+        }
+
+        .red-c {
+            background: var(--danger);
+        }
+
+        .blue-c {
+            background: #3b82f6;
+        }
+
+        .item-icon {
+            font-size: clamp(30px, 10vw, 50px);
+            line-height: 1;
+        }
+
+        .check-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tool-btn {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* تحسينات الموبايل النهائية */
+        @media (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 8px;
+                height: auto;
+                justify-content: flex-start;
+            }
+
+            .game-nav-btn {
+                flex-shrink: 0;
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            #balls-tools {
+                flex-wrap: wrap;
+                /* السماح للأزرار بالنزول لسطر جديد إذا لم تكفِ المساحة */
+                gap: 5px !important;
+            }
+
+            #game-stage {
+                width: 100%;
+                border-radius: 0;
+                min-height: 65vh;
+            }
+
+            header .brand .name {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="brand">
+            <div class="name">
+                <span style="color:#91C154;">S</span><span style="color: #ffffff;">o</span><span
+                    style="color: #FFC229;">l</span><span style="color: #E8613C;">v</span><span
+                    style="color: #ffffff;">e</span><span style="margin-right:5px;"></span><span
+                    style="color: #ffffff;">i</span><span style="color: #E8613C;">t</span>
+            </div>
+            <div class="sub-text">LEARNING CENTER</div>
+        </a>
+    </header>
+    <div class="wrapper">
+        <aside id="sidebar">
+            <button id="nav-balls" class="game-nav-btn active" onclick="selectGame('balls')">🔴 الآحاد</button>
+            <button id="nav-count" class="game-nav-btn" onclick="selectGame('counting')">🦁 عد الصور</button>
+            <button id="nav-comp" class="game-nav-btn" onclick="selectGame('compare')">⚖️ الأكبر</button>
+        </aside>
+        <main>
+            <div id="result-screen">
+                <h2 style="color: var(--solve-blue); margin-bottom: 10px;">انتهى الامتحان! 🏁</h2>
+                <div id="final-score" style="font-size: 48px; font-weight: 900; color: var(--success); margin: 20px 0;">
+                    0 / 10</div>
+                <p id="score-msg" style="font-weight: bold; color: #64748b; margin-bottom: 25px;">عمل رائع!</p>
+                <button class="check-btn" onclick="setMode('practice')">تم ↩️</button>
+            </div>
+
+            <div id="exam-header">
+                <span id="q-count" style="font-size:16px; font-weight:bold; color:var(--solve-blue)">1/10</span>
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <button onclick="setMode('practice')"
+                    style="background:var(--danger); color:white; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:bold;">إلغاء
+                    ✖</button>
+            </div>
+
+            <div id="normal-controls"
+                style="width:100%; display:flex; justify-content:space-between; margin-bottom:10px; align-items:center; padding: 0 5px; flex-wrap:wrap; gap:10px;">
+                <a href="subjects1.html"
+                    style="text-decoration:none; color:var(--solve-blue); font-weight:bold; font-size:14px;">⬅ رجوع</a>
+                <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content: flex-end;">
+                    <button class="tool-btn" style="background:#6366f1;" onclick="setMode('practice')">تمرين 🎲</button>
+                    <button id="manual-btn" class="tool-btn" style="background:#a855f7;"
+                        onclick="setMode('manual')">يدوي ✍️</button>
+                    <button class="tool-btn" style="background:var(--solve-yellow); color:black;"
+                        onclick="setMode('exam')">امتحان 🏆</button>
+                    <button class="tool-btn" style="background:#10b981;" onclick="setMode('mixed')">مختلط 🌪️</button>
+                </div>
+            </div>
+
+            <div id="game-stage">
+                <div id="instruction" style="font-weight: bold; color: #64748b; font-size:16px; margin-bottom: 12px;">
+                    أضف الكرات 🔴</div>
+
+                <div id="compare-engine" style="display:none;">
+                    <div class="compare-view">
+                        <div class="box-card">
+                            <div id="c-v1" class="box-num">0</div>
+                            <div id="c-dots1" class="box-dots"></div>
+                        </div>
+                        <div id="c-sign" class="sign-slot">؟</div>
+                        <div class="box-card">
+                            <div id="c-v2" class="box-num">0</div>
+                            <div id="c-dots2" class="box-dots"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center;">
+                        <button class="check-btn" style="width:60px; padding:10px;"
+                            onclick="handleAnswer('<')">&lt;</button>
+                        <button class="check-btn" style="width:60px; padding:10px;"
+                            onclick="handleAnswer('=')">=</button>
+                        <button class="check-btn" style="width:60px; padding:10px;"
+                            onclick="handleAnswer('>')">&gt;</button>
+                    </div>
+                </div>
+
+                <div id="math-engine">
+                    <div class="equation-bar">
+                        <span id="n1">?</span> <span id="op-sym">?</span> <span id="n2">?</span> <span
+                            id="eq-sign">=</span>
+                        <input type="number" id="ans-input" class="ans-input" inputmode="numeric">
+                    </div>
+
+                    <div id="balls-tools" style="display: flex; gap:8px; justify-content:center; margin-bottom:12px;">
+                        <button class="tool-btn" style="background:var(--success); font-size:18px; width:45px;"
+                            onclick="setBallOp('+')">+</button>
+                        <button class="tool-btn" style="background:var(--danger); font-size:18px; width:45px;"
+                            onclick="setBallOp('-')">-</button>
+                        <button id="add-red" class="tool-btn" style="background:var(--danger); font-size:16px;"
+                            onclick="addBall('red')">🔴</button>
+                        <button id="add-blue" class="tool-btn" style="background:#3b82f6; font-size:16px; display:none;"
+                            onclick="addBall('blue')">🔵</button>
+                        <button class="tool-btn" style="background:#64748b;" onclick="resetStage()">مسح ✨</button>
+                    </div>
+
+                    <div id="arena" class="arena"></div>
+                    <button id="submit-btn" class="check-btn" onclick="handleInputSubmit()"
+                        style="margin-top:20px;">تأكيد الحل ✅</button>
+                </div>
+
+                <div id="msg" style="margin-top:15px; font-weight:bold; height:20px; font-size:15px;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // الكود البرمجي لم يتغير لضمان عمل الوظائف كما طلبت
+        let currentGame = 'balls', currentMode = 'practice', q1, q2, qOp, correctAnswer, correctSign;
+        let examStep = 0, examScore = 0;
+        let ballMode = '+';
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playStepSound() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+            } catch (e) { }
+        }
+
+        function setBallOp(op) {
+            ballMode = op;
+            if (currentGame === 'balls') {
+                document.getElementById('add-blue').style.display = (op === '+') ? 'flex' : 'none';
+                document.getElementById('msg').innerText = (op === '+') ? "وضع الإضافة (+)" : "وضع الشطب (-)";
+                document.getElementById('msg').style.color = "#64748b";
+            }
+        }
+
+        function selectGame(game) {
+            if (currentMode === 'exam' || currentMode === 'mixed') return;
+            currentGame = game;
+            document.querySelectorAll('.game-nav-btn').forEach(b => b.classList.remove('active'));
+            const btnId = game === 'balls' ? 'nav-balls' : game === 'counting' ? 'nav-count' : 'nav-comp';
+            if (document.getElementById(btnId)) document.getElementById(btnId).classList.add('active');
+            refreshEngineUI();
+            newQuestion();
+        }
+
+        function refreshEngineUI() {
+            updateInstruction();
+            document.getElementById('manual-btn').style.display = (currentGame === 'balls') ? 'block' : 'none';
+            document.getElementById('balls-tools').style.display = (currentGame === 'balls') ? 'flex' : 'none';
+            document.getElementById('compare-engine').style.display = (currentGame === 'compare') ? 'block' : 'none';
+            document.getElementById('math-engine').style.display = (currentGame === 'compare') ? 'none' : 'block';
+        }
+
+        function updateInstruction() {
+            const ins = document.getElementById('instruction');
+            if (currentGame === 'balls') ins.innerText = "أضف الكرات 🔴";
+            else if (currentGame === 'counting') ins.innerText = "عُد الأشكال واكتب العدد 🧐";
+            else ins.innerText = "اختر الرمز الصحيح للمقارنة ⚖️";
+        }
+
+        function setMode(mode) {
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('game-stage').style.opacity = '1';
+
+            if (mode === 'exam' || mode === 'mixed') {
+                if (!confirm("هل أنت مستعد لبدء الامتحان؟ (10 أسئلة)")) return;
+                currentMode = mode; examStep = 1; examScore = 0;
+                document.getElementById('exam-header').style.display = 'flex';
+                document.getElementById('sidebar').style.display = 'none';
+                document.getElementById('normal-controls').style.display = 'none';
+                updateProgressBar(); newQuestion();
+            } else if (mode === 'manual') {
+                let v1 = prompt("الرقم الأول:"); let op = prompt("العملية (+ أو -):"); let v2 = prompt("الرقم الثاني:");
+                if (v1 !== null) {
+                    q1 = parseInt(v1); q2 = parseInt(v2); qOp = op;
+                    correctAnswer = (op === '+') ? q1 + q2 : q1 - q2;
+                    updateEquationUI(q1, q2, qOp); resetStage();
+                }
+            } else {
+                currentMode = 'practice';
+                document.getElementById('exam-header').style.display = 'none';
+                document.getElementById('sidebar').style.display = 'flex';
+                document.getElementById('normal-controls').style.display = 'flex';
+                newQuestion();
+            }
+        }
+
+        function newQuestion() {
+            if (currentMode === 'mixed') {
+                const games = ['balls', 'counting', 'compare'];
+                const randomIndex = Math.floor(Math.random() * games.length);
+                currentGame = games[randomIndex];
+                refreshEngineUI();
+                document.querySelectorAll('.game-nav-btn').forEach(b => b.classList.remove('active'));
+                const btnId = currentGame === 'balls' ? 'nav-balls' : currentGame === 'counting' ? 'nav-count' : 'nav-comp';
+                if (document.getElementById(btnId)) document.getElementById(btnId).classList.add('active');
+            }
+
+            resetStage();
+            ballMode = '+';
+            document.getElementById('add-blue').style.display = 'none';
+
+            const arena = document.getElementById('arena');
+
+            if (currentGame === 'compare') {
+                q1 = Math.floor(Math.random() * 11);
+                q2 = Math.floor(Math.random() * 11);
+                document.getElementById('c-v1').innerText = q1;
+                document.getElementById('c-v2').innerText = q2;
+                document.getElementById('c-sign').innerText = "؟";
+                drawDots('c-dots1', q1);
+                drawDots('c-dots2', q2);
+                correctSign = q1 > q2 ? '>' : (q1 < q2 ? '<' : '=');
+            }
+            else if (currentGame === 'balls') {
+                qOp = Math.random() > 0.5 ? '+' : '-';
+                do {
+                    q1 = Math.floor(Math.random() * 11);
+                    q2 = (qOp === '+') ? Math.floor(Math.random() * 10) : Math.floor(Math.random() * (q1 + 1));
+                } while (q1 === 0 && q2 === 0);
+                correctAnswer = (qOp === '+') ? q1 + q2 : q1 - q2;
+                updateEquationUI(q1, q2, qOp);
+            }
+            else if (currentGame === 'counting') {
+                q1 = Math.floor(Math.random() * 11) + 2;
+                correctAnswer = q1;
+                const icons = ['🦁', '🐯', '🐰', '🐼', '🐨', '🍎', '🍓', '🍇', '🍉', '🍌', '🚗', '✈️', '🚀', '🚲', '🚁', '⭐', '🎈', '🎁', '⚽', '🍦'];
+                const icon = icons[Math.floor(Math.random() * icons.length)];
+                arena.innerHTML = "";
+                for (let i = 0; i < q1; i++) arena.innerHTML += `<div class="item-icon">${icon}</div>`;
+                updateEquationUI("كم", icon, "عدد");
+            }
+        }
+
+        function drawDots(id, count) {
+            const container = document.getElementById(id); container.innerHTML = "";
+            for (let i = 0; i < count; i++) container.innerHTML += '<div class="dot"></div>';
+        }
+
+        function updateEquationUI(n1, n2, op) {
+            document.getElementById('n1').innerText = n1; document.getElementById('op-sym').innerText = op; document.getElementById('n2').innerText = n2;
+        }
+
+        function handleAnswer(choice) {
+            if (currentGame === 'compare') {
+                document.getElementById('c-sign').innerText = choice;
+                validateResult(choice === correctSign);
+            }
+        }
+
+        function handleInputSubmit() {
+            const val = parseInt(document.getElementById('ans-input').value);
+            if (!isNaN(val)) validateResult(val === correctAnswer);
+        }
+
+        function validateResult(isCorrect) {
+            if (currentMode === 'exam' || currentMode === 'mixed') {
+                playStepSound();
+                if (isCorrect) examScore++;
+                if (examStep < 10) {
+                    examStep++; updateProgressBar(); setTimeout(newQuestion, 400);
+                } else {
+                    showFinalResult();
+                }
+            } else {
+                const msg = document.getElementById('msg');
+                msg.innerText = isCorrect ? "بطل! إجابة صحيحة ✨" : "حاول مرة أخرى 🧐";
+                msg.style.color = isCorrect ? "var(--success)" : "var(--danger)";
+                if (isCorrect) setTimeout(newQuestion, 1200);
+            }
+        }
+
+        function showFinalResult() {
+            const resScreen = document.getElementById('result-screen');
+            const scoreDiv = document.getElementById('final-score');
+            const msgP = document.getElementById('score-msg');
+            scoreDiv.innerText = `${examScore} / 10`;
+            if (examScore >= 9) msgP.innerText = "أنت عبقري رياضيات! 🌟";
+            else if (examScore >= 7) msgP.innerText = "ممتاز جداً، واصل التقدم! 🚀";
+            else if (examScore >= 5) msgP.innerText = "جيد، يمكنك التحسن أكثر! 👍";
+            else msgP.innerText = "لا بأس، تدرب أكثر وستنجح! 💪";
+            document.getElementById('game-stage').style.opacity = '0.2';
+            resScreen.style.display = 'block';
+        }
+
+        function updateProgressBar() {
+            document.getElementById('q-count').innerText = examStep + "/10";
+            document.getElementById('progress-bar').style.width = (examStep * 10) + "%";
+        }
+
+        function addBall(color) {
+            const b = document.createElement('div'); b.className = `circle ${color}-c`;
+            b.onclick = function () {
+                if (ballMode === '-') {
+                    this.classList.toggle('slashed');
+                } else {
+                    this.remove();
+                }
+            };
+            document.getElementById('arena').appendChild(b);
+        }
+
+        function resetStage() {
+            document.getElementById('arena').innerHTML = ""; document.getElementById('ans-input').value = ""; document.getElementById('msg').innerText = "";
+        }
+
+        selectGame('balls');
+    </script>
+</body>
+
+</html>
